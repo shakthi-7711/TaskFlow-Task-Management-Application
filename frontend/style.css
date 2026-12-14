@@ -1,0 +1,305 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #20243a;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: #20243a;
+    color: white;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 55px;
+}
+
+.logo span {
+    color: #7188ff;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #b9bfd3;
+    padding: 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #4659d9;
+    color: white;
+}
+
+.sidebar-bottom {
+    color: #9ba3bd;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Main content */
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 28px;
+}
+
+.topbar p {
+    color: #858ba0;
+    margin-top: 8px;
+}
+
+.profile {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #4659d9;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* Welcome section */
+
+.welcome {
+    background: linear-gradient(120deg, #4659d9, #8294ff);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    margin-top: 35px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    opacity: 0.9;
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.stat-card h3 {
+    color: #858ba0;
+    font-size: 14px;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 15px;
+    color: #4659d9;
+}
+
+/* Tasks */
+
+.task-section {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-heading button,
+#saveTaskBtn {
+    background: #4659d9;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.section-heading button:hover,
+#saveTaskBtn:hover {
+    background: #3447c3;
+}
+
+/* Form */
+
+.task-form {
+    display: none;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.task-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #dce0eb;
+    border-radius: 9px;
+    outline: none;
+}
+
+.task-form input:focus {
+    border-color: #4659d9;
+}
+
+.task-list {
+    margin-top: 25px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #999fb0;
+    padding: 35px 10px;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #edf0f6;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.task-item.completed h3 {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.task-actions button {
+    border: none;
+    padding: 9px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.complete-btn {
+    background: #dcf8e8;
+    color: #16834a;
+}
+
+.delete-btn {
+    background: #ffe4e4;
+    color: #d63c3c;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 180px;
+        padding: 25px 15px;
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form {
+        flex-direction: column;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+}
